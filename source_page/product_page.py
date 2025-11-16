@@ -53,16 +53,18 @@ class ProductPage:
 
     def validate_social_media_links(self, soc_media):
         if soc_media not in self.social_media_links:
-            raise ValueError("Unknown social media")
-
+            raise ValueError(f"Unknown social media :", {soc_media})
+        main_url = self.driver.current_url
         locator = self.social_media_links[soc_media]
         self.driver.find_element(*locator).click()
-
-        # Wait until a second tab/window appears
-        WebDriverWait(self.driver, 10).until(lambda d: len(d.window_handles) > 1)
-
+        WebDriverWait(self.driver, 10).until(EC.number_of_windows_to_be(2))
         handles = self.driver.window_handles
-        self.driver.switch_to.window(handles[1])
+        self.driver.switch_to.window(handles[-1])
+        new_url = self.driver.current_url
+
+        self.driver.close()
+        self.driver.switch_to.window(main_url)
+        return new_url
 
     def get_menu_options(self):
         self.driver.find_element(*self.burger_menu).click()

@@ -7,12 +7,14 @@ from source_page.login_page import LoginPage
 @pytest.fixture(scope="function")
 def driver():
     opts = webdriver.ChromeOptions()
-    prefs = {
+    opts.add_experimental_option("prefs", {
         "credentials_enable_service": False,
         "profile.password_manager_enabled": False
-    }
-    opts.add_experimental_option("prefs", prefs)
+    })
+    opts.add_argument("--disable-features=PasswordManagerUI")
+
     driver = webdriver.Chrome(options=opts)
+
     yield driver
 
     driver.quit()
