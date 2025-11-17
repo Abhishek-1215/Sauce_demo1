@@ -74,5 +74,5 @@ class ProductPage:
             menu = WebDriverWait(self.driver, 10).until(
                 EC.presence_of_element_located((By.XPATH, "//a[@id='about_sidebar_link']")))
             return menu.is_displayed()
-        except:
+        except TimeoutException:
             return False
