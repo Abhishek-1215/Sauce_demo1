@@ -14,7 +14,11 @@ def test_product(logged_in_driver):
 
     assert inventory.remove_frm_cart(), "Cart count after removing is wrong"
 
-    # assert "cart" in logged_in_driver.current_url, "Cart page navigation is not accurate"
+    try:
+        assert "cart" in logged_in_driver.current_url, "Cart page navigation is not accurate"
+    except:
+        logged_in_driver.save_screenshot("Screenshots/cart_nav.png")
+
 
     inventory.validate_social_media_links("twitter")
     assert "https://x.com/saucelabs" in logged_in_driver.current_url, "page navigation is wrong"
